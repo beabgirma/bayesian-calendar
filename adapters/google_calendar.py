@@ -15,8 +15,9 @@ def exam_key(exam_name: str, exam_date: date) -> str:
     return f"{slug}-{exam_date.isoformat()}"
 
 
-def plan_event(rec, exam_name: str, exam_date: date, start: time = time(10, 0), tz: str = DEFAULT_TZ) -> dict:
-    day = exam_date - timedelta(days=1)
+def plan_event(rec, exam_name: str, exam_date: date, day: date, start: time = time(10, 0), tz: str = DEFAULT_TZ) -> dict:
+    if day >= exam_date:
+        raise ValueError("study day must be before the exam date")
     ranked = sorted(rec.expected_utilities.items(), key=lambda kv: kv[1], reverse=True)
     eu_text = ", ".join(f"{a}={eu:.3f}" for a, eu in ranked)
     event = {
@@ -27,7 +28,7 @@ def plan_event(rec, exam_name: str, exam_date: date, start: time = time(10, 0), 
     if hours == 0:
         event["summary"] = f"Rest day before {exam_name}"
         event["start"] = {"date": day.isoformat()}
-        event["end"] = {"date": exam_date.isoformat()}
+        event["end"] = {"date": (day + timedelta(days=1)).isoformat()}
         return event
     begin = datetime.combine(day, start, tzinfo=ZoneInfo(tz))
     finish = begin + timedelta(hours=hours)
