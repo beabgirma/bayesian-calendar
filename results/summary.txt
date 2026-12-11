@@ -1,0 +1,22 @@
+profile        n_hard  few      some     many
+average        0       light    light    light   
+average        1       light    intense  intense 
+average        2       intense  intense  intense 
+average        3       intense  intense  intense 
+struggling     0       light    light    intense 
+struggling     1       light    intense  intense 
+struggling     2       intense  intense  intense 
+struggling     3       intense  intense  intense 
+advanced       0       light    rest     rest    
+advanced       1       light    light    intense 
+advanced       2       light    intense  intense 
+advanced       3       intense  intense  intense 
+stress_averse  0       light    rest     rest    
+stress_averse  1       light    light    light   
+stress_averse  2       light    light    intense 
+stress_averse  3       light    light    intense 
+
+average        intense=18  light=6  rest=0
+struggling     intense=19  light=5  rest=0
+advanced       intense=12  light=10  rest=2
+stress_averse  intense=4  light=18  rest=2

@@ -59,3 +59,11 @@ def test_stress_averse_avoids_cramming_close_to_exam():
 def test_struggling_student_has_lower_expected_utility():
     for a, eu in brute_force_eu(STRUGGLING, ONE_HARD, "some").items():
         assert eu < brute_force_eu(AVERAGE, ONE_HARD, "some")[a]
+
+
+def test_hand_calculation_average_all_easy_many_days_rest():
+    p = 0.80
+    p_k = [(1 - p) ** 3, 3 * p * (1 - p) ** 2, 3 * p ** 2 * (1 - p), p ** 3]
+    p_pass = sum(pk * pp for pk, pp in zip(p_k, (0.05, 0.30, 0.65, 0.92)))
+    assert p_pass == pytest.approx(0.74984)
+    assert brute_force_eu(AVERAGE, ALL_EASY, "many")["rest"] == pytest.approx(0.7 * 0.74984 + 0.3 * 0.95)

@@ -22,7 +22,7 @@ def plan_event(rec, exam_name: str, exam_date: date, day: date, start: time = ti
     eu_text = ", ".join(f"{a}={eu:.3f}" for a, eu in ranked)
     event = {
         "description": f"Recommended by Bayesian Calendar for {exam_name} on {exam_date.isoformat()}.\nExpected utilities: {eu_text}",
-        "extendedProperties": {"private": {TAG_KEY: exam_key(exam_name, exam_date)}},
+        "extendedProperties": {"private": {TAG_KEY: f"{exam_key(exam_name, exam_date)}@{day.isoformat()}"}},
     }
     hours = ACTION_HOURS[rec.action]
     if hours == 0:

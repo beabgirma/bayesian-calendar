@@ -115,3 +115,12 @@ def test_event_lands_on_study_day_not_exam_eve():
 def test_study_day_on_or_after_exam_rejected():
     with pytest.raises(ValueError):
         plan_event(rec("light"), "COSC 329 Final", EXAM_DATE, EXAM_DATE)
+
+
+def test_write_plan_keeps_other_days_of_same_exam():
+    stored = []
+    service, _ = fake_service(stored)
+    write_plan(service, plan_event(rec("intense"), "COSC 329 Final", EXAM_DATE, date(2026, 12, 7)))
+    write_plan(service, plan_event(rec("light"), "COSC 329 Final", EXAM_DATE, date(2026, 12, 8)))
+    write_plan(service, plan_event(rec("rest"), "COSC 329 Final", EXAM_DATE, date(2026, 12, 8)))
+    assert sorted(e["summary"].split()[0] for e in stored) == ["Intense", "Rest"]

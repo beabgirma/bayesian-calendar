@@ -1,0 +1,7 @@
+n_hard,days,from,to,shift_between
+0,many,intense,light,-0.05-0.00
+0,many,light,rest,0.05-0.10
+0,some,light,rest,0.05-0.10
+1,many,intense,light,0.10-0.15
+1,some,intense,light,0.05-0.10
+2,few,intense,light,0.05-0.10
